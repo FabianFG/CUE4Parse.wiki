@@ -1,5 +1,5 @@
 ## General
-* [Installing CUE4Parse]()
+* [Installing CUE4Parse](https://github.com/FabianFG/CUE4Parse/wiki/Installing-CUE4Parse)
 * [Getting Started]()
 * [Terminology]()
 * [Frequently Asked Questions (FAQ)]()
