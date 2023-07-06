@@ -8,7 +8,7 @@ Everyone is welcome to edit and improve the wiki!
 * [Frequently Asked Questions (FAQ)]()
 
 ## Usage
-* [File Providers]()
+* [File Providers](https://github.com/FabianFG/CUE4Parse/wiki/File-Providers)
 * [AES Encryption Keys]()
 * [Virtual Paths]()
 * [Mapping File]()
