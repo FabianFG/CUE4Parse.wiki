@@ -4,7 +4,7 @@ File providers are essential components within CUE4Parse that facilitate conveni
 ---
 
 ### Default <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/DefaultFileProvider.cs)</sub>
-The default file provider is a pre-configured file provider designed for accessing archives within a local working directory.
+The default file provider is a pre-configured file provider designed for accessing archives within a local directory.
 ```csharp
 var provider = new DefaultFileProvider(
     directory: "D:\\Games\\PC\\XXXXXXX\\XXXXXXX\\Content\\Paks",
