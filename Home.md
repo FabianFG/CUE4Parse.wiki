@@ -9,9 +9,10 @@ Everyone is welcome to edit and improve the wiki!
 
 ## Usage
 * [File Providers](https://github.com/FabianFG/CUE4Parse/wiki/File-Providers)
+* [Version Containers]()
 * [AES Encryption Keys]()
 * [Virtual Paths]()
-* [Mapping File]()
+* [Mapping Files]()
 * [Package Localization]()
 * [Exportable Objects]()
 * [Custom Object Type]()
