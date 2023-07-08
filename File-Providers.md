@@ -5,6 +5,8 @@ File providers are essential components within CUE4Parse that enable seamless ac
 
 ### Streamed <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/StreamedFileProvider.cs)</sub>
 
+### Apk <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/ApkFileProvider.cs)</sub>
+
 ### Abstract <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/Vfs/AbstractVfsFileProvider.cs)</sub>
 
 ### Interface <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/IFileProvider.cs)</sub>
