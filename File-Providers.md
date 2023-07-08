@@ -52,8 +52,16 @@ foreach (var archive in manifestInfo.Archives)
 ```
 
 ### Abstract <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/Vfs/AbstractVfsFileProvider.cs)</sub>
+TODO
+```csharp
+```
 
 ### Interface <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/IFileProvider.cs)</sub>
+TODO
+```csharp
+```
+
+---
 
 To ensure the proper initialization of all providers (except for the streamed provider), it is recommended to invoke the `provider.Initialize` method. This approach allows developers to have control over when the scanning of archives occurs, rather than performing it within a constructor. Once the initialization process is complete, the resulting archives can be accessed through the `provider.UnloadedVfs` field and can be mounted as needed. It is worth noting that both the default and APK file providers have the capability to load external packages as long as they are located within the specified directory or APK file.
 
