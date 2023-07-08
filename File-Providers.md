@@ -36,7 +36,7 @@ var provider = new ApkFileProvider(
 ```
 
 ### Streamed <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/StreamedFileProvider.cs)</sub>
-The streamed file provider is a built-in file provider specifically designed for accessing archives within a remote directory, a manifest file, or any data source that provides stream access to these archives, while offering flexibility in handling different project requirements. Thus, the provider does not automatically register archives, you need to manually do so using the `RegisterVfs` method, so that the provider can access and work with the packages contained within them.
+The streamed file provider is a built-in file provider specifically designed for accessing archives within a remote directory, a manifest file, or any data source that provides stream access to these archives, while offering flexibility in handling different project requirements. Thus, the provider does not automatically register archives, you need to manually do so using the `provider.RegisterVfs` method, so that the provider can access and work with the packages contained within them.
 ```csharp
 var provider = new StreamedFileProvider(
     liveGame: "XXXXXXX",    // can be useful in some cases
@@ -55,7 +55,8 @@ foreach (var archive in manifestInfo.Archives)
 
 ### Interface <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/IFileProvider.cs)</sub>
 
-As you can see in the examples above, 
-See [Version Containers]()
+To ensure the proper initialization of all providers (except for the streamed provider), it is recommended to invoke the `provider.Initialize` method. This approach allows developers to have control over when the scanning of archives occurs, rather than performing it within a constructor. Once the initialization process is complete, the resulting archives can be accessed through the `provider.UnloadedVfs` field and can be mounted as needed. It is worth noting that both the default and APK file providers have the capability to load external packages as long as they are located within the specified directory or APK file.
+
+Please note that the provided examples utilize an arbitrary version container. It is important to set up the versioning settings according to your specific requirements to ensure proper parsing of archives and packages. For more information about versioning settings, please refer to the documentation [here]().
 
 <sub>Please refer to the respective source code files linked above (🪲) for more detailed information and implementation specifics.</sub>
