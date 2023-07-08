@@ -36,7 +36,7 @@ var provider = new ApkFileProvider(
 ```
 
 ### Streamed <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/StreamedFileProvider.cs)</sub>
-The streamed file provider is a built-in file provider specifically designed for accessing archives within a remote directory, a manifest file, or any data source that provides stream access to these archives, while offering flexibility in handling different project requirements. Thus, the provider does not automatically register archives, you need to manually do so using the `provider.RegisterVfs` method, so that the provider can access and work with the packages contained within them.
+The streamed file provider is a built-in file provider specifically designed for accessing archives within a remote directory, a manifest file, or any data source that provides stream access to these archives, while offering flexibility in handling different project requirements. Thus, the provider does not automatically register archives, you need to manually do so using the `provider.RegisterVfs` method, so that the provider can access and work with the packages contained within these archives.
 ```csharp
 var provider = new StreamedFileProvider(
     liveGame: "XXXXXXX",    // can be useful in some cases
