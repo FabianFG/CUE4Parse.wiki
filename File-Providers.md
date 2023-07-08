@@ -1,11 +1,13 @@
 # Introduction
 File providers are essential components within CUE4Parse that facilitate convenient access to game directories, reading of archives and packages, and provide developers with a range of methods to efficiently manipulate and work with this data efficiently. CUE4Parse offers three built-in providers and two additional options for custom implementation.
 
+---
+
 ### Default <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/DefaultFileProvider.cs)</sub>
 The default file provider is a pre-configured file provider designed for accessing archives within a local working directory.
 ```csharp
 var provider = new DefaultFileProvider(
-    directory: "D:\\Games\\XXXXXXX\\XXXXXXX\\Content\\Paks",
+    directory: "D:\\Games\\PC\\XXXXXXX\\XXXXXXX\\Content\\Paks",
     searchOption: SearchOption.TopDirectoryOnly,
     isCaseInsensitive: true,
     versions: new VersionContainer(EGame.GAME_UE4_LATEST));
@@ -13,7 +15,7 @@ var provider = new DefaultFileProvider(
 Additionally, you can specify multiple directories to include archives that may be remotely written in `%localappdata%` for example.
 ```csharp
 var provider = new DefaultFileProvider(
-    directory: new DirectoryInfo("D:\\Games\\XXXXXXX\\XXXXXXX\\Content\\Paks"),
+    directory: new DirectoryInfo("D:\\Games\\PC\\XXXXXXX\\XXXXXXX\\Content\\Paks"),
     extraDirectories: new DirectoryInfo[]
     {
         new(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + "\\XXXXXXX\\Saved\\Paks"),
@@ -24,13 +26,36 @@ var provider = new DefaultFileProvider(
     versions: new VersionContainer(EGame.GAME_UE4_LATEST));
 ```
 
-### Streamed <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/StreamedFileProvider.cs)</sub>
+### APK <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/ApkFileProvider.cs)</sub>
+The APK file provider is another pre-configured file provider designed for parsing APK files and retrieving archives within them.
+```csharp
+var provider = new ApkFileProvider(
+    file: "D:\\Games\\Android\\XXXXXXX.apk",
+    isCaseInsensitive: true,
+    versions: new VersionContainer(EGame.GAME_UE4_LATEST));
+```
 
-### Apk <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/ApkFileProvider.cs)</sub>
+### Streamed <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/StreamedFileProvider.cs)</sub>
+The streamed file provider is a built-in file provider specifically designed for accessing archives within a remote directory, a manifest file, or any data source that provides stream access to these archives, while offering flexibility in handling different project requirements. Thus, the provider does not automatically register archives, you need to manually do so using the `RegisterVfs` method, so that the provider can access and work with the packages contained within them.
+```csharp
+var provider = new StreamedFileProvider(
+    liveGame: "XXXXXXX",    // can be useful in some cases
+    isCaseInsensitive: true,
+    versions: new VersionContainer(EGame.GAME_UE4_LATEST));
+
+foreach (var archive in manifestInfo.Archives)
+{
+    provider.RegisterVfs(
+        file: archive.GetFullName(),
+        stream: new[] { archive.GetStream() });
+}
+```
 
 ### Abstract <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/Vfs/AbstractVfsFileProvider.cs)</sub>
 
 ### Interface <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/IFileProvider.cs)</sub>
 
+As you can see in the examples above, 
+See [Version Containers]()
 
 <sub>Please refer to the respective source code files linked above (🪲) for more detailed information and implementation specifics.</sub>
