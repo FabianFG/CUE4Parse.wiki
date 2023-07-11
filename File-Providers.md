@@ -51,12 +51,33 @@ foreach (var archive in manifestInfo.Archives)
 }
 ```
 
-### Abstract <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/Vfs/AbstractVfsFileProvider.cs)</sub>
-TODO
-```csharp
-```
+### Archive Abstraction <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/Vfs/AbstractVfsFileProvider.cs)</sub>
+The `AbstractVfsFileProvider` provides a flexible abstraction for customizing archive initialization within CUE4Parse. This initialization process involves providing the necessary archives to the provider, enabling access to the packages contained within them.
 
-### Interface <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/IFileProvider.cs)</sub>
+To properly initialize your custom provider, follow these steps:
+1. Populate the `_requiredKeys` dictionary with the GUIDs of encrypted archives.
+2. Populate the `_unloadedVfs` dictionary with any type of [archives readers]() that inherits from `IAesVfsReader`.
+
+You can utilize built-in methods like `RegisterVfs`, which offer different parameters to suit your specific needs. However, you are not limited to these methods and can create your own implementation. By following these steps, your custom provider will be appropriately configured and ready to work with the provided archives.
+
+```csharp
+// Example usage of AbstractVfsFileProvider
+public class CustomVfsFileProvider : AbstractVfsFileProvider
+{
+    public override void Initialize()
+    {
+        foreach (var file in Directory.GetFiles(@"D:\\Games\\PC\\XXXXXXX\\XXXXXXX\\Content\\Paks"))
+        {
+            RegisterVfs(file);
+        }
+    }
+
+    // Implement custom functionality here
+}
+```
+If you require complete customization, you can inherit from the `IVfsFileProvider` interface instead.
+
+### Package Abstraction <sub>[🪲](https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/FileProvider/AbstractFileProvider.cs)</sub>
 TODO
 ```csharp
 ```
