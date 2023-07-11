@@ -83,8 +83,10 @@ TODO
 
 ---
 
-To ensure the proper initialization of all providers, it is recommended to invoke the `provider.Initialize` method. This approach allows developers to have control over when the scanning of archives occurs, rather than performing it within a constructor. Once the initialization process is complete, the resulting archives can be accessed through the `provider.UnloadedVfs` field and can be mounted as needed. It is worth noting that both the default and APK file providers have the capability to load external packages as long as they are located within the specified directory or APK file.
-
 Please note that the provided examples utilize an arbitrary version container. It is important to set up the versioning settings according to your specific requirements to ensure proper parsing of archives and packages. For more information about versioning settings, please refer to the documentation [here]().
+
+To ensure the proper initialization of built-in providers, it is recommended to invoke the `Initialize` method. This approach allows developers to have control over when the scanning of archives occurs, rather than performing it within a constructor. It is worth noting that both the default and APK file providers have the capability to load external packages as long as they are located within the specified directory or APK file.
+
+The [next section]() will provide guidance on mounting archives to make the packages contained within them accessible.
 
 <sub>Please refer to the respective source code files linked above (🪲) for more detailed information and implementation specifics.</sub>
