@@ -61,7 +61,6 @@ To properly initialize your custom provider, follow these steps:
 You can utilize built-in methods like `RegisterVfs`, which offer different parameters to suit your specific needs. However, you are not limited to these methods and can create your own implementation. By following these steps, your custom provider will be appropriately configured and ready to work with the provided archives.
 
 ```csharp
-// Example usage of AbstractVfsFileProvider
 public class CustomVfsFileProvider : AbstractVfsFileProvider
 {
     public override void Initialize()
