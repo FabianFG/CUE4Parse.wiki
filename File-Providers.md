@@ -58,7 +58,7 @@ To properly initialize your custom provider, follow these steps:
 1. Populate the `_requiredKeys` dictionary with the GUIDs of encrypted archives.
 2. Populate the `_unloadedVfs` dictionary with any type of [archives readers]() that inherits from `IAesVfsReader`.
 
-You can utilize built-in methods like `RegisterVfs`, which offer different parameters to suit your specific needs. However, you are not limited to these methods and can create your own implementation. By following these steps, your custom provider will be appropriately configured and ready to work with the provided archives.
+You can utilize built-in methods to do that, like `RegisterVfs`, which offer different parameters to suit your specific needs. However, you are not limited to these methods and can create your own implementation. By following these steps, your custom provider will be appropriately configured and ready to work with the provided archives.
 
 ```csharp
 public class CustomVfsFileProvider : AbstractVfsFileProvider
