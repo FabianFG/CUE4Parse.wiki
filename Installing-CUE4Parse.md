@@ -10,7 +10,8 @@ dotnet add package CUE4Parse
 ```
 
 ### Manual Installation
-> ⚠️​ [CMake](https://cmake.org/) and [C++ Desktop Development](https://learn.microsoft.com/en-us/cpp/ide/using-the-visual-studio-ide-for-cpp-desktop-development) pack for Visual Studio **MUST** be installed on your computer for the successful building of CUE4Parse.
+> [!WARNING] 
+> [CMake](https://cmake.org/) and [C++ Desktop Development](https://learn.microsoft.com/en-us/cpp/ide/using-the-visual-studio-ide-for-cpp-desktop-development) pack for Visual Studio **MUST** be installed on your computer for the successful building of CUE4Parse.
 
 If you prefer more control and want access to the latest features, you can clone the CUE4Parse repository and manually add it to your solution or project as a [reference](https://learn.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-items?view=vs-2022#projectreference).
 ```shell
